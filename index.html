@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#09090b" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="Unlock the bootloader of a Xiaomi, Redmi or POCO phone from your browser. Sign in with Xiaomi, connect over USB OTG and unlock, with no Windows PC."
+    />
+    <title>MiUnlock — Unlock your bootloader from the browser</title>
+    <link rel="icon" href="assets/unofficial-ujjwal-logo-128.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="backdrop" aria-hidden="true"><div class="backdrop-grid"></div><div class="backdrop-glow"></div></div>
+    <a class="skip-link" href="#session">Skip to the unlock steps</a>
+
+    <header class="topbar" id="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="#top" aria-label="MiUnlock home">
+          <img class="brand-logo" src="assets/unofficial-ujjwal-logo-128.jpg" width="32" height="32" alt="" />
+          <span class="brand-name">miunlock<span class="brand-dot">.</span></span>
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="#before">Before you start</a>
+          <a href="#session">Unlock</a>
+          <a href="#how-it-works">How it works</a>
+          <a href="#safety">Safety</a>
+        </nav>
+        <div class="topbar-actions">
+          <a class="youtube-link" href="https://youtu.be/iP2SO9GEphg" target="_blank" rel="noopener noreferrer" aria-label="Watch the bootloader unlock guide on YouTube" title="Watch the YouTube guide">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.6 3.6 12 3.6 12 3.6s-7.6 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.8.5 9.4.5 9.4.5s7.6 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8Z" /><path class="youtube-play" d="m9.6 15.6 6.3-3.6-6.3-3.6v7.2Z" /></svg>
+            <span>Guide</span>
+          </a>
+          <a class="topbar-cta" href="#session"><span class="cta-long">Start unlocking</span><span class="cta-short">Start</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 3l5 5-5 5" /></svg></a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy" data-reveal>
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Xiaomi · Redmi · POCO</p>
+          <h1 id="hero-title">Unlock your bootloader.<span class="hero-sub">Right from your browser.</span></h1>
+          <p class="hero-lede">Sign in with Xiaomi, plug the phone in over USB and unlock. No Windows PC and nothing to install.</p>
+          <div class="hero-actions">
+            <a class="button button-hero" href="#session">Get started <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 3l5 5-5 5" /></svg></a>
+            <a class="button button-ghost" href="https://youtu.be/iP2SO9GEphg" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7-4.5-7-4.5Z" /></svg>Watch the guide
+            </a>
+          </div>
+          <ul class="hero-facts" aria-label="Highlights">
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 10.5 3 3 7-7" /></svg>Phone-to-phone over OTG</li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 10.5 3 3 7-7" /></svg>Official Xiaomi authorization</li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 10.5 3 3 7-7" /></svg>Works on Chrome for Android and PC</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true" data-reveal>
+          <svg class="link-scene" viewBox="0 0 560 440" focusable="false">
+            <defs>
+              <linearGradient id="hv-screen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1d22" /><stop offset="1" stop-color="#111215" /></linearGradient>
+              <linearGradient id="hv-cable" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3f3f46" /><stop offset=".5" stop-color="#ff6a1f" /><stop offset="1" stop-color="#3f3f46" /></linearGradient>
+              <radialGradient id="hv-glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff6a1f" stop-opacity=".35" /><stop offset="1" stop-color="#ff6a1f" stop-opacity="0" /></radialGradient>
+            </defs>
+            <ellipse cx="400" cy="210" rx="170" ry="170" fill="url(#hv-glow)" class="hv-halo" />
+            <!-- cable -->
+            <path id="hv-path" class="hv-cable" d="M140 372 C140 430 260 430 280 400 S 400 340 400 372" />
+            <path class="hv-cable-flow" d="M140 372 C140 430 260 430 280 400 S 400 340 400 372" />
+            <circle class="hv-packet" r="4" /><circle class="hv-packet hv-packet-2" r="3" /><circle class="hv-packet hv-packet-3" r="3" />
+            <!-- host phone -->
+            <g class="hv-host">
+              <rect x="70" y="60" width="140" height="296" rx="24" class="hv-body" />
+              <rect x="78" y="68" width="124" height="280" rx="18" fill="url(#hv-screen)" />
+              <rect x="122" y="76" width="36" height="8" rx="4" class="hv-notch" />
+              <rect x="92" y="104" width="62" height="8" rx="4" class="hv-ui hv-ui-strong" />
+              <rect x="92" y="122" width="96" height="6" rx="3" class="hv-ui" />
+              <rect x="92" y="136" width="80" height="6" rx="3" class="hv-ui" />
+              <g class="hv-steps"><rect x="92" y="160" width="16" height="4" rx="2" class="hv-step on" /><rect x="112" y="160" width="16" height="4" rx="2" class="hv-step on" /><rect x="132" y="160" width="16" height="4" rx="2" class="hv-step on" /><rect x="152" y="160" width="16" height="4" rx="2" class="hv-step" /><rect x="172" y="160" width="16" height="4" rx="2" class="hv-step" /></g>
+              <rect x="92" y="186" width="96" height="64" rx="10" class="hv-card" />
+              <circle cx="108" cy="204" r="6" class="hv-ok" />
+              <rect x="120" y="200" width="54" height="7" rx="3.5" class="hv-ui hv-ui-strong" />
+              <rect x="102" y="222" width="76" height="6" rx="3" class="hv-ui" />
+              <rect x="102" y="234" width="56" height="6" rx="3" class="hv-ui" />
+              <rect x="92" y="294" width="96" height="30" rx="15" class="hv-btn" />
+              <rect x="116" y="306" width="48" height="6" rx="3" class="hv-btn-label" />
+              <rect x="126" y="356" width="28" height="12" rx="3" class="hv-port" />
+            </g>
+            <!-- target phone -->
+            <g class="hv-target">
+              <rect x="330" y="60" width="140" height="296" rx="24" class="hv-body" />
+              <rect x="338" y="68" width="124" height="280" rx="18" class="hv-target-screen" />
+              <text x="400" y="150" class="hv-fastboot" text-anchor="middle">FASTBOOT</text>
+              <g class="hv-lock" transform="translate(400 222)">
+                <path class="hv-shackle" d="M-14 -4 v-12 a14 14 0 0 1 28 0 v12" />
+                <rect x="-20" y="-4" width="40" height="32" rx="7" class="hv-lockbody" />
+                <circle cx="0" cy="10" r="4" class="hv-keyhole" />
+              </g>
+              <text x="400" y="300" class="hv-caption" text-anchor="middle">bootloader locked</text>
+              <text x="400" y="300" class="hv-caption hv-caption-done" text-anchor="middle">bootloader unlocked</text>
+              <rect x="386" y="356" width="28" height="12" rx="3" class="hv-port" />
+            </g>
+            <text x="140" y="34" class="hv-label" text-anchor="middle">YOUR PHONE · CHROME</text>
+            <text x="400" y="34" class="hv-label" text-anchor="middle">PHONE TO UNLOCK</text>
+          </svg>
+        </div>
+      </section>
+
+      <!-- Before you start: device-side requirements -->
+      <section class="before" id="before" aria-labelledby="before-title">
+        <header class="section-head" data-reveal>
+          <p class="section-kicker">Before you start</p>
+          <h2 id="before-title">Do these on the phone you want to unlock first.</h2>
+          <p class="section-lede">Xiaomi requires them, and the waiting timer can take days, so start early.</p>
+        </header>
+        <ol class="preflight" id="preflight" aria-label="Steps to finish on the target phone before unlocking">
+          <li data-reveal><span class="pf-num">01</span><span class="pf-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7.5V18a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5M2.5 4h19v3.5h-19zM10 11h4" /></svg></span><strong>Back up your data</strong><small>Unlocking erases everything on the phone.</small></li>
+          <li data-reveal><span class="pf-num">02</span><span class="pf-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z" /><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z" /></svg></span><strong>Turn on Developer options</strong><small>Settings → About phone → tap OS version 7 times.</small></li>
+          <li data-reveal><span class="pf-num">03</span><span class="pf-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7" /><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7" /></svg></span><strong>Link your Mi account</strong><small>Developer options → Mi Unlock status. Use mobile data.</small></li>
+          <li data-reveal><span class="pf-num">04</span><span class="pf-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2.5 2.5M9 2h6" /></svg></span><strong>Wait out Xiaomi’s timer</strong><small>Usually 7 days. HyperOS China also needs Xiaomi Community approval.</small></li>
+        </ol>
+      </section>
+
+      <!-- The unlock session -->
+      <section class="session" id="session" aria-labelledby="session-title">
+        <header class="section-head" data-reveal>
+          <p class="section-kicker">Unlock</p>
+          <h2 id="session-title">Unlock, step by step</h2>
+        </header>
+        <noscript><p class="noscript">This tool needs JavaScript to talk to your phone over USB. Please enable it and reload.</p></noscript>
+
+        <div class="session-grid">
+          <div class="session-side">
+          <!-- Live device panel -->
+          <aside class="device-panel" id="device-stage" data-mode="off" data-step="1" aria-label="Connected device">
+            <div class="device-visual" aria-hidden="true">
+              <div class="dv-phone">
+                <div class="dv-screen">
+                  <span class="dv-scan"></span>
+                  <span class="dv-step" id="screen-step">STEP 1 / 5</span>
+                  <span class="dv-lock"><svg viewBox="0 0 40 48"><path class="dv-shackle" d="M11 21v-7a9 9 0 0 1 18 0v7" /><rect x="6" y="21" width="28" height="22" rx="6" class="dv-lockbody" /><circle cx="20" cy="31" r="2.6" class="dv-keyhole" /></svg></span>
+                  <strong class="dv-mode" id="screen-mode">LOCKED</strong>
+                  <span class="dv-sub" id="screen-sub">Sign in to begin</span>
+                  <span class="dv-bars"><i></i><i></i><i></i></span>
+                </div>
+                <span class="dv-port"></span>
+              </div>
+              <span class="dv-cable"><i></i></span>
+            </div>
+
+            <div class="device-meta">
+              <div class="session-status-row">
+                <div class="session-status" id="session-status" data-state="idle">
+                  <span class="status-light"></span>
+                  <span id="status-title">Waiting for a device</span>
+                </div>
+                <span class="session-protocol">FASTBOOT · USB</span>
+              </div>
+
+              <div class="device-summary" id="device-summary">
+                <div class="device-summary-copy">
+                  <span class="summary-label" id="summary-label">NO DEVICE SELECTED</span>
+                  <h3 id="device-name">Put your phone in Fastboot</h3>
+                  <p id="device-detail">Connect the target phone to this Android host using a USB OTG cable.</p>
+                </div>
+                <div class="device-code-wrap">
+                  <span class="summary-label">CODENAME</span>
+                  <span class="device-code" id="device-code">— — —</span>
+                </div>
+              </div>
+
+              <dl class="device-readouts">
+                <div class="readout"><dt>Bootloader</dt><dd id="bootloader-state">Not checked</dd></div>
+                <div class="readout"><dt>USB</dt><dd id="usb-state">Waiting</dd></div>
+                <div class="readout"><dt>Mi account</dt><dd class="readout-pending" id="auth-state">Not signed in</dd></div>
+              </dl>
+            </div>
+          </aside>
+
+          </div>
+
+          <div class="session-primary">
+          <!-- The wizard -->
+          <div class="session-card" id="session-card">
+            <span class="busy-bar" aria-hidden="true"></span>
+            <div class="session-main">
+              <div id="guided-setup" hidden>
+                <ol class="guide-progress" aria-label="Unlock progress">
+                  <li data-guide-step="1"><span class="gp-dot" aria-hidden="true"></span><span class="gp-label">Sign in</span></li><li data-guide-step="2"><span class="gp-dot" aria-hidden="true"></span><span class="gp-label">Prepare</span></li><li data-guide-step="3"><span class="gp-dot" aria-hidden="true"></span><span class="gp-label">Connect</span></li><li data-guide-step="4"><span class="gp-dot" aria-hidden="true"></span><span class="gp-label">Check</span></li><li data-guide-step="5"><span class="gp-dot" aria-hidden="true"></span><span class="gp-label">Unlock</span></li>
+                </ol>
+                <div class="guide-heading"><span id="guide-step-label">STEP 1 OF 5</span><h3 id="guide-title" tabindex="-1">Sign in to Xiaomi</h3><p id="guide-description" aria-live="polite">Sign in with the Xiaomi account linked to the phone you want to unlock. No USB connection is needed yet.</p></div>
+                <div id="guide-choices" class="guide-choices">
+                  <button id="guide-phone-on" type="button">
+                    <span class="choice-art" aria-hidden="true"><svg viewBox="0 0 48 72"><rect x="4" y="2" width="40" height="68" rx="8" class="ca-body" /><rect x="9" y="7" width="30" height="58" rx="4" class="ca-screen" /><text x="24" y="26" class="ca-clock" text-anchor="middle">12:30</text><rect x="13" y="40" width="7" height="7" rx="2" class="ca-app" /><rect x="22" y="40" width="7" height="7" rx="2" class="ca-app" /><rect x="31" y="40" width="7" height="7" rx="2" class="ca-app" /><rect x="13" y="50" width="7" height="7" rx="2" class="ca-app" /><rect x="22" y="50" width="7" height="7" rx="2" class="ca-app" /></svg></span>
+                    <strong>Phone is switched on</strong><span>Android home screen or lock screen</span><b aria-hidden="true">→</b>
+                  </button>
+                  <button id="guide-fastboot" type="button">
+                    <span class="choice-art" aria-hidden="true"><svg viewBox="0 0 48 72"><rect x="4" y="2" width="40" height="68" rx="8" class="ca-body" /><rect x="9" y="7" width="30" height="58" rx="4" class="ca-screen ca-screen-fb" /><text x="24" y="40" class="ca-fb" text-anchor="middle">FASTBOOT</text></svg></span>
+                    <strong>FASTBOOT screen</strong><span>Ready to connect with a USB cable</span><b aria-hidden="true">→</b>
+                  </button>
+                </div>
+                <button id="guide-connect-next" class="button button-orange" type="button" hidden>FASTBOOT is showing — continue →</button>
+                <button id="guide-back" class="text-button" type="button" hidden>← Change phone mode</button>
+              </div>
+
+              <div class="device-tools" aria-labelledby="device-tools-title">
+                <div class="device-tools-copy">
+                  <strong id="device-tools-title">Phone still switched on?</strong>
+                  <p>Turn on USB debugging, then tap Reboot to Fastboot.</p>
+                </div>
+                <div class="device-tool-actions">
+                  <button class="button button-orange" id="reboot-bootloader-button" type="button">Reboot to Fastboot (ADB) <span aria-hidden="true">↗︎</span></button>
+                  <button class="button button-outline" id="reboot-system-button" type="button" disabled>Reboot to System <span aria-hidden="true">↻</span></button>
+                  <button class="text-button" id="cancel-reboot-button" type="button" hidden>Cancel ADB connection</button>
+                </div>
+                <div class="reboot-feedback" id="reboot-feedback" role="status" aria-live="polite" hidden></div>
+              </div>
+
+              <div class="session-controls">
+                <button class="button button-orange" id="connect-button" type="button">
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 2v4M13 2v4M5 6h10v4a5 5 0 0 1-10 0V6ZM10 15v3" /></svg>
+                  Connect Fastboot
+                </button>
+                <button class="button button-outline" id="refresh-button" type="button" disabled>Refresh check</button>
+                <button class="button button-outline" id="login-button" type="button">Sign in with Xiaomi <span class="button-arrow" aria-hidden="true">→</span></button>
+                <button class="button button-outline" id="prepare-button" type="button" disabled>Check eligibility</button>
+                <button class="button button-quiet" id="disconnect-button" type="button" hidden>Disconnect</button>
+                <span class="control-hint" id="control-hint">Preview Xiaomi sign-in before connecting a Fastboot phone.</span>
+              </div>
+              <div class="inline-message" id="inline-message" role="status" aria-live="polite" hidden></div>
+
+              <div class="unlock-flow" id="unlock-flow" hidden>
+                <div class="flow-state-row">
+                  <span class="flow-index" id="flow-index">01</span>
+                  <div class="flow-copy"><strong id="flow-title">Sign in to your Mi account</strong><p id="flow-copy">Enter your Xiaomi ID, then password. Xiaomi may ask for an SMS or email verification code.</p></div>
+                  <span class="flow-state-tag" id="flow-state-tag">NOT STARTED</span>
+                </div>
+
+                <div class="account-auth-panel" id="account-auth-panel" hidden>
+                  <div class="auth-login-tabs" id="auth-login-tabs" role="tablist" aria-label="Xiaomi sign-in method">
+                    <button id="qr-login-tab" type="button" role="tab" aria-selected="true" aria-controls="qr-auth-panel"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 2.5h5v5h-5zM12.5 2.5h5v5h-5zM2.5 12.5h5v5h-5zM12.5 12.5h2v2h-2zM15.5 15.5h2v2h-2zM12.5 15.5h1M17.5 12.5v1" /></svg>Scan QR</button>
+                    <button id="password-login-tab" type="button" role="tab" aria-selected="false" aria-controls="account-login-form" tabindex="-1"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3.5" y="8.5" width="13" height="9" rx="2" /><path d="M6.5 8.5V6a3.5 3.5 0 0 1 7 0v2.5" /></svg>Password</button>
+                  </div>
+                  <div class="auth-intro" id="auth-intro">Scan Xiaomi’s sign-in code and confirm on your phone. You do not need to enter a password on this page.</div>
+                  <form class="account-login-form" id="account-login-form" role="tabpanel" aria-labelledby="password-login-tab" autocomplete="on">
+                    <div id="account-step-user" class="auth-step">
+                      <label class="auth-field" for="account-id-input"><span>Xiaomi ID, email, or phone</span><input id="account-id-input" name="username" type="text" autocomplete="username" inputmode="text" maxlength="254" required /></label>
+                      <button class="button button-dark" id="account-next-button" type="button">Continue <span class="button-arrow" aria-hidden="true">→</span></button>
+                    </div>
+                    <div id="account-step-password" class="auth-step" hidden>
+                      <div class="account-identity"><span class="account-avatar" aria-hidden="true"><svg viewBox="0 0 20 20"><circle cx="10" cy="7" r="3.5" /><path d="M3.5 17a6.5 6.5 0 0 1 13 0" /></svg></span><span class="account-identity-copy"><span>MI ACCOUNT</span><strong id="account-id-preview"></strong></span><button class="text-button" id="account-back-button" type="button">Change</button></div>
+                      <label class="auth-field" for="account-password-input"><span>Password</span><input id="account-password-input" name="password" type="password" autocomplete="current-password" maxlength="256" required /></label>
+                      <div class="auth-actions"><button class="button button-quiet" id="account-cancel-button" type="button">Cancel</button><button class="button button-dark" id="account-submit-button" type="submit">Sign in <span class="button-arrow" aria-hidden="true">→</span></button></div>
+                    </div>
+                  </form>
+                  <div class="qr-auth-panel" id="qr-auth-panel" role="tabpanel" aria-labelledby="qr-login-tab" hidden>
+                    <div class="qr-code-frame" id="qr-code-frame" data-state="loading" aria-busy="false">
+                      <span class="qr-corner qr-tl" aria-hidden="true"></span><span class="qr-corner qr-tr" aria-hidden="true"></span><span class="qr-corner qr-bl" aria-hidden="true"></span><span class="qr-corner qr-br" aria-hidden="true"></span>
+                      <img id="qr-login-image" alt="Xiaomi account sign-in QR code" width="220" height="220" hidden />
+                      <span class="qr-code-placeholder" id="qr-code-placeholder">Preparing your QR code…</span>
+                    </div>
+                    <div class="qr-auth-details">
+                      <strong id="qr-login-status" role="status" aria-live="polite">Waiting for a QR code</strong>
+                      <ol class="qr-steps">
+                        <li>On another phone, open <b>Settings → Xiaomi Account</b>.</li>
+                        <li>Scan this code.</li>
+                        <li>Approve the sign-in. This page continues by itself.</li>
+                      </ol>
+                      <span class="qr-login-expiry" id="qr-login-expiry"></span>
+                      <button class="button button-outline" id="qr-refresh-button" type="button">Get a new QR code <span aria-hidden="true">↻</span></button>
+                    </div>
+                  </div>
+                  <div class="account-verification" id="account-verification" hidden>
+                    <p class="verification-copy" id="verification-copy">Xiaomi requires a second verification step for this account.</p>
+                    <fieldset class="auth-methods" id="verification-methods">
+                      <legend>Choose where to receive your code</legend>
+                      <label id="phone-method-option"><input type="radio" name="verification-method" value="PH" /><span>Phone (SMS)</span></label>
+                      <label id="email-method-option"><input type="radio" name="verification-method" value="EM" /><span>Email</span></label>
+                    </fieldset>
+                    <button class="button button-outline" id="send-code-button" type="button">Send verification code</button>
+                    <div class="auth-code-entry" id="auth-code-entry" hidden>
+                      <label class="auth-field" for="verification-code-input"><span>Verification code</span><input id="verification-code-input" class="code-input" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="32" /></label>
+                      <div class="auth-actions"><button class="button button-quiet" id="resend-code-button" type="button">Resend code</button><button class="button button-dark" id="verify-code-button" type="button">Verify code</button></div>
+                    </div>
+                  </div>
+                  <div class="auth-captcha" id="auth-captcha" hidden>
+                    <p>Xiaomi needs a CAPTCHA check before continuing.</p>
+                    <img id="captcha-image" alt="Xiaomi CAPTCHA" />
+                    <label class="auth-field" for="captcha-code-input"><span>Enter the characters shown</span><input id="captcha-code-input" type="text" autocomplete="off" maxlength="32" /></label>
+                    <button class="button button-dark" id="captcha-submit-button" type="button">Continue</button>
+                  </div>
+                  <div class="auth-feedback" id="auth-feedback" role="status" aria-live="polite" hidden></div>
+                  <button class="text-button auth-reset-button" id="account-reset-button" type="button">Cancel sign-in</button>
+                </div>
+
+                <div class="eligibility-panel" id="eligibility-panel" hidden>
+                  <div class="server-notice" id="server-notice"></div>
+                  <label class="consent-row"><input id="backup-confirm" type="checkbox" /><span>I have backed up the target phone and understand unlocking may erase its data.</span></label>
+                  <button class="button button-orange" id="request-token-button" type="button" disabled>Request Xiaomi unlock authorization <span class="button-arrow" aria-hidden="true">→</span></button>
+                </div>
+
+                <div class="unlock-ready-panel" id="unlock-ready-panel" hidden>
+                  <div class="server-notice success-notice">Xiaomi returned unlock authorization for this connected Fastboot device.</div>
+                  <label class="consent-row"><input id="unlock-confirm" type="checkbox" /><span>I confirm: stage the authorization on this phone and send the Fastboot unlock command.</span></label>
+                  <button class="button button-dark" id="unlock-button" type="button" disabled>
+                    <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4.5" y="8.5" width="11" height="9" rx="1.5" /><path d="M7 8.5V6a3 3 0 0 1 5.8-1" /></svg>
+                    Unlock bootloader
+                  </button>
+                </div>
+              </div>
+
+              <details class="guide-more" id="guide-more" hidden><summary>More options</summary><div id="guide-extra-actions" class="guide-extra-actions"></div></details>
+            </div>
+          </div>
+
+          <!-- Live readiness checks -->
+          <section class="readiness" aria-labelledby="readiness-title">
+            <h3 id="readiness-title">Ready to connect?</h3>
+            <ul class="checklist" id="checklist">
+              <li data-check="browser"><span class="check-state" aria-hidden="true"></span><span><strong>Chrome with WebUSB</strong><small id="browser-check">Checking browser support…</small></span></li>
+              <li data-check="cable"><span class="check-state" aria-hidden="true"></span><span><strong id="cable-title">USB OTG connection</strong><small id="cable-check">Host phone → target phone</small></span></li>
+              <li data-check="fastboot"><span class="check-state" aria-hidden="true"></span><span><strong>Target in Fastboot</strong><small>Power + volume down, or your device’s method</small></span></li>
+            </ul>
+          </section>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Account help -->
+      <section class="account-help" aria-label="Xiaomi Community and account help" data-reveal>
+        <div class="account-help-copy"><strong>Need Xiaomi Community approval?</strong><p>HyperOS China phones need an approved account. Optional.</p></div>
+        <div class="account-help-actions">
+          <button class="spatial-btn tinted" id="buy-open" type="button"><svg class="buy-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.25" /><path d="M8.25 12.25l2.5 2.5 5-5.25" /></svg><span>Buy Approved Xiaomi Community Account</span></button>
+        </div>
+      </section>
+      <dialog class="buy-dialog" id="buy-dialog" aria-labelledby="buy-title">
+        <div class="buy-card">
+          <h2 id="buy-title">Buy Approved Xiaomi Community Account</h2>
+          <p>Message Unofficial Ujjwal:</p>
+          <div class="buy-links">
+            <a class="buy-link telegram" href="https://t.me/unofficialujjwal" target="_blank" rel="noopener noreferrer"><img src="assets/telegram-logo.svg" width="28" height="28" alt="" /><span><strong>Telegram</strong><small>@unofficialujjwal</small></span></a>
+            <a class="buy-link whatsapp" href="https://wa.me/916203224496" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" width="28" height="28"><path fill="#25d366" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z" /><path fill="#fff" d="M16.9 14.2c-.3-.1-1.6-.8-1.8-.9s-.4-.1-.6.1-.7.9-.8 1-.3.2-.6.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-2c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3z" /></svg><span><strong>WhatsApp</strong><small>+91 62032 24496</small></span></a>
+          </div>
+          <p class="buy-note">Optional. Xiaomi approval is not guaranteed.</p>
+          <button class="spatial-btn ghost" type="button" data-close>Close</button>
+        </div>
+      </dialog>
+
+      <!-- How it works -->
+      <section class="process" id="how-it-works" aria-labelledby="process-title">
+        <header class="section-head" data-reveal>
+          <p class="section-kicker">How it works</p>
+          <h2 id="process-title">Five steps, one cable.</h2>
+          <p class="section-lede">Your browser talks to the phone over WebUSB. Xiaomi’s servers sign the unlock, just like the official Mi Unlock tool.</p>
+        </header>
+        <ol class="process-list">
+          <li class="process-step" data-reveal><span class="step-index">1</span><h3>Sign in</h3><p>Use the Mi account linked to the phone.</p></li>
+          <li class="process-step" data-reveal><span class="step-index">2</span><h3>Prepare</h3><p>Put the phone in FASTBOOT mode.</p></li>
+          <li class="process-step" data-reveal><span class="step-index">3</span><h3>Connect</h3><p>Plug it in with a USB / OTG cable.</p></li>
+          <li class="process-step" data-reveal><span class="step-index">4</span><h3>Check</h3><p>Xiaomi confirms you can unlock.</p></li>
+          <li class="process-step" data-reveal><span class="step-index">5</span><h3>Unlock</h3><p>Confirm. The phone is wiped and unlocked.</p></li>
+        </ol>
+      </section>
+
+      <!-- Safety -->
+      <section class="safety" id="safety" aria-labelledby="safety-title" data-reveal>
+        <div class="safety-icon" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 4 33 9v9c0 8.8-5.7 14.5-13 18-7.3-3.5-13-9.2-13-18V9l13-5Z" /><path d="m14 20 4 4 8-9" /></svg></div>
+        <div class="safety-copy">
+          <h2 id="safety-title">Back up first. Unlocking erases your phone.</h2>
+          <p>Nothing is stored on our server. Your Xiaomi session stays in this tab and is gone when you close it. Unlocking follows Xiaomi’s own rules: it can’t skip the binding or the waiting period.</p>
+        </div>
+        <a href="https://github.com/MiForge/MiUnlockTool" target="_blank" rel="noreferrer" class="source-link">MiUnlock open-source project <span aria-hidden="true">↗︎</span></a>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a class="footer-brand" href="#top"><img class="footer-logo" src="assets/unofficial-ujjwal-logo-128.jpg" width="24" height="24" alt="" /><span>miunlock<span class="brand-dot">.</span></span></a>
+      <a class="footer-watermark" href="https://youtube.com/@unofficialujjwal?si=abhyVUPFzQsZgcmM" target="_blank" rel="noopener noreferrer" aria-label="Visit Unofficial Ujjwal on YouTube" title="Unofficial Ujjwal on YouTube"><span>UNOFFICIAL</span><strong>UJJWAL</strong></a>
+      <a href="#top" class="back-top">Back to top ↑</a>
+    </footer>
+  </body>
+</html>
